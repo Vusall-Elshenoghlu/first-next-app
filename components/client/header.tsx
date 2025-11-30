@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useRouter } from 'next/navigation';
 
 function Header() {
     const path_name = usePathname();
-    console.log('pathname: ', path_name)
+    const router = useRouter();
+    console.log('pathname: ', path_name);
     return (
         <header className='flex items-center justify-between px-16 text-white w-full h-[80px] bg-blue-400 shadow'>
             <div className="logo">
@@ -23,6 +25,11 @@ function Header() {
                     <Link href={'/contact'}>Contact</Link>
 
                 </li>
+                <button onClick={() => {
+                    router.back();
+                }}>
+                    go back
+                </button>
             </ul>
         </header>
     )
